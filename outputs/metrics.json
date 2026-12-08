@@ -1,0 +1,320 @@
+{
+  "transforms": {
+    "Rotation": {
+      "determinant": 1.0,
+      "area_ratio": 1.0000000000000002,
+      "relative_error": 2.220446049250313e-16
+    },
+    "Scaling": {
+      "determinant": 1.0,
+      "area_ratio": 1.0,
+      "relative_error": 0.0
+    },
+    "Shear": {
+      "determinant": 1.0,
+      "area_ratio": 0.9999999999999981,
+      "relative_error": 1.887379141862766e-15
+    }
+  },
+  "power": {
+    "value": 4.618033988749894,
+    "vector": [
+      0.8506508181732989,
+      0.5257310962280025
+    ],
+    "iterations": 27,
+    "converged": true,
+    "relative_error": 1.923282552410481e-16,
+    "alignment": 0.9999999999999998,
+    "residual": 4.1772310115071475e-08
+  },
+  "svd_64": {
+    "original_values": 4096,
+    "reconstructions": [
+      {
+        "requested": 10,
+        "effective": 10,
+        "values": 1290,
+        "rmse": 0.06029957071477725
+      },
+      {
+        "requested": 50,
+        "effective": 50,
+        "values": 6450,
+        "rmse": 0.006627819718194726
+      },
+      {
+        "requested": 100,
+        "effective": 64,
+        "values": 8256,
+        "rmse": 5.452988657545886e-16
+      }
+    ]
+  },
+  "svd_128": {
+    "original_values": 16384,
+    "reconstructions": [
+      {
+        "requested": 10,
+        "effective": 10,
+        "values": 2570,
+        "rmse": 0.0672010043483889
+      },
+      {
+        "requested": 50,
+        "effective": 50,
+        "values": 12850,
+        "rmse": 0.03329279216797835
+      },
+      {
+        "requested": 100,
+        "effective": 100,
+        "values": 25700,
+        "rmse": 0.0071018264172534595
+      }
+    ]
+  },
+  "derivative": 6.000000000039306,
+  "backprop": {
+    "z1": [
+      0.1,
+      0.3
+    ],
+    "a1": [
+      0.52497918747894,
+      0.574442516811659
+    ],
+    "z2": 0.6071551038264654,
+    "y_pred": 0.6472915699946178,
+    "loss": 0.43495843685146063,
+    "dy_pred": -1.5448988467566709,
+    "dz2": -0.3527084300053822,
+    "w2": [
+      -0.18516458500119815,
+      -0.20261071823298063
+    ],
+    "da1": [
+      -0.1763542150026911,
+      -0.2116250580032293
+    ],
+    "dz1": [
+      -0.04397851580869701,
+      -0.051733504390925604
+    ],
+    "w1": [
+      [
+        -0.04397851580869701,
+        -0.0
+      ],
+      [
+        -0.051733504390925604,
+        -0.0
+      ]
+    ],
+    "b1": [
+      -0.04397851580869701,
+      -0.051733504390925604
+    ],
+    "b2": -0.3527084300053822
+  },
+  "gradient_check": {
+    "w1": 2.229882944959627e-12,
+    "b1": 2.229882944959627e-12,
+    "w2": 4.84001727585337e-13,
+    "b2": 1.1484702078234932e-12
+  },
+  "optimization": {
+    "sphere": {
+      "lr": 0.1,
+      "runs": {
+        "VanillaGD": {
+          "iterations": 100,
+          "first_radius_hit": 20,
+          "final_position": [
+            1.0185179881672439e-09,
+            1.0185179881672439e-09
+          ],
+          "distance": 1.4404019523870759e-09,
+          "loss": 2.0747577844404998e-18
+        },
+        "Momentum": {
+          "iterations": 100,
+          "first_radius_hit": 10,
+          "final_position": [
+            -0.01425705560591328,
+            -0.01425705560591328
+          ],
+          "distance": 0.020162521397389926,
+          "loss": 0.0004065272691002066
+        }
+      }
+    },
+    "ellipse": {
+      "lr": 0.08,
+      "runs": {
+        "VanillaGD": {
+          "iterations": 100,
+          "first_radius_hit": 23,
+          "final_position": [
+            1.339363965830788e-07,
+            3.266593117500376e-22
+          ],
+          "distance": 1.339363965830788e-07,
+          "loss": 1.7938958329659758e-14
+        },
+        "Momentum": {
+          "iterations": 100,
+          "first_radius_hit": 34,
+          "final_position": [
+            -0.025023247832518147,
+            -0.028888846005064094
+          ],
+          "distance": 0.03821947612921888,
+          "loss": 0.0089718171671307
+        }
+      }
+    },
+    "ellipse_pdf": {
+      "lr": 0.05,
+      "runs": {
+        "VanillaGD": {
+          "iterations": 100,
+          "first_radius_hit": 38,
+          "final_position": [
+            0.00013280699443793718,
+            0.0
+          ],
+          "distance": 0.00013280699443793718,
+          "loss": 1.7637697771638275e-08
+        },
+        "Momentum": {
+          "iterations": 100,
+          "first_radius_hit": 65,
+          "final_position": [
+            0.018693666556487035,
+            0.0067502306888646835
+          ],
+          "distance": 0.019875079463438944,
+          "loss": 0.0008051093128540277
+        }
+      }
+    },
+    "rates": {
+      "0.01": {
+        "iterations": 100,
+        "first_radius_hit": null,
+        "final_position": [
+          0.6630977794737659,
+          0.6630977794737659
+        ],
+        "distance": 0.9377618729112834,
+        "loss": 0.8793973302860781
+      },
+      "0.1": {
+        "iterations": 100,
+        "first_radius_hit": 20,
+        "final_position": [
+          1.0185179881672439e-09,
+          1.0185179881672439e-09
+        ],
+        "distance": 1.4404019523870759e-09,
+        "loss": 2.0747577844404998e-18
+      },
+      "0.5": {
+        "iterations": 100,
+        "first_radius_hit": 1,
+        "final_position": [
+          0.0,
+          0.0
+        ],
+        "distance": 0.0,
+        "loss": 0.0
+      },
+      "0.9": {
+        "iterations": 100,
+        "first_radius_hit": 20,
+        "final_position": [
+          1.0185179881672493e-09,
+          1.0185179881672493e-09
+        ],
+        "distance": 1.4404019523870835e-09,
+        "loss": 2.0747577844405217e-18
+      },
+      "1.0": {
+        "iterations": 100,
+        "first_radius_hit": null,
+        "final_position": [
+          5.0,
+          5.0
+        ],
+        "distance": 7.0710678118654755,
+        "loss": 50.0
+      },
+      "1.1": {
+        "iterations": 100,
+        "first_radius_hit": null,
+        "final_position": [
+          414089872.61007833,
+          414089872.61007833
+        ],
+        "distance": 585611513.88652,
+        "loss": 3.429408451964618e+17
+      }
+    }
+  },
+  "bonus": {
+    "optimizers": {
+      "VanillaGD": {
+        "iterations": 100,
+        "first_radius_hit": 23,
+        "final_position": [
+          1.339363965830788e-07,
+          3.266593117500376e-22
+        ],
+        "distance": 1.339363965830788e-07,
+        "loss": 1.7938958329659758e-14
+      },
+      "Momentum": {
+        "iterations": 100,
+        "first_radius_hit": 34,
+        "final_position": [
+          -0.025023247832518147,
+          -0.028888846005064094
+        ],
+        "distance": 0.03821947612921888,
+        "loss": 0.0089718171671307
+      },
+      "Adam": {
+        "iterations": 100,
+        "first_radius_hit": null,
+        "final_position": [
+          0.14514954006755054,
+          0.14514953825582153
+        ],
+        "distance": 0.20527244685466106,
+        "loss": 0.2317522735406034
+      },
+      "Newton": {
+        "iterations": 100,
+        "first_radius_hit": 1,
+        "final_position": [
+          0.0,
+          0.0
+        ],
+        "distance": 0.0,
+        "loss": 0.0
+      }
+    },
+    "entropy": 0.5004024235381879,
+    "cross_entropy": 0.8351977102525222,
+    "kl": 0.33479528671433434
+  },
+  "softmax": {
+    "values": [
+      0.09003057317038046,
+      0.24472847105479764,
+      0.6652409557748218
+    ],
+    "sum_error": 1.1102230246251565e-16
+  }
+}

@@ -1,0 +1,33 @@
+test_gradient_check (test_backprop.BackpropTests.test_gradient_check)
+모든 가중치와 편향이 중심차분과 일치하는지 확인한다. ... ok
+test_manual_checkpoints (test_backprop.BackpropTests.test_manual_checkpoints)
+독립 손계산 표의 각 체크포인트를 네 자리까지 대조한다. ... ok
+test_adam (test_bonus.BonusTests.test_adam)
+첫 갱신은 각 좌표의 그래디언트 부호에 맞춰 진행된다. ... ok
+test_information (test_bonus.BonusTests.test_information)
+KL 항등식, 동일 분포 및 영 확률 경계를 검증한다. ... ok
+test_newton (test_bonus.BonusTests.test_newton)
+양의 정부호 이차 함수는 한 스텝에 최소점에 도달한다. ... ok
+test_central_difference (test_calculus.CalculusTests.test_central_difference)
+x=3에서 제곱 함수의 기울기는 6이다. ... ok
+test_gradient (test_calculus.CalculusTests.test_gradient)
+그래디언트는 등고선 접선과 수직이다. ... ok
+test_power_iteration (test_linear_algebra.LinearAlgebraTests.test_power_iteration)
+음수 지배 고유값과 부호 불변 고유벡터 비교를 포함한다. ... ok
+test_svd (test_linear_algebra.LinearAlgebraTests.test_svd)
+유효 k, 전체 복원, 순위 제한과 상대 오차를 확인한다. ... ok
+test_transforms_and_area (test_linear_algebra.LinearAlgebraTests.test_transforms_and_area)
+기저 벡터 변환과 독립 면적비를 비교한다. ... ok
+test_momentum (test_optimizer.OptimizerTests.test_momentum)
+두 번째 스텝부터 이전 속도가 누적되며 호출별로 초기화된다. ... ok
+test_rates (test_optimizer.OptimizerTests.test_rates)
+여섯 학습률의 위치와 손실을 해석적 수열과 대조한다. ... ok
+test_distributions (test_probability.ProbabilityTests.test_distributions)
+밀도의 기준점과 확률질량의 합을 검증한다. ... ok
+test_softmax (test_probability.ProbabilityTests.test_softmax)
+큰 로짓에서도 이동 불변성과 정규화가 유지된다. ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.050s
+
+OK
