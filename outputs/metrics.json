@@ -262,53 +262,6 @@
       }
     }
   },
-  "bonus": {
-    "optimizers": {
-      "VanillaGD": {
-        "iterations": 100,
-        "first_radius_hit": 23,
-        "final_position": [
-          1.339363965830788e-07,
-          3.266593117500376e-22
-        ],
-        "distance": 1.339363965830788e-07,
-        "loss": 1.7938958329659758e-14
-      },
-      "Momentum": {
-        "iterations": 100,
-        "first_radius_hit": 34,
-        "final_position": [
-          -0.025023247832518147,
-          -0.028888846005064094
-        ],
-        "distance": 0.03821947612921888,
-        "loss": 0.0089718171671307
-      },
-      "Adam": {
-        "iterations": 100,
-        "first_radius_hit": null,
-        "final_position": [
-          0.14514954006755054,
-          0.14514953825582153
-        ],
-        "distance": 0.20527244685466106,
-        "loss": 0.2317522735406034
-      },
-      "Newton": {
-        "iterations": 100,
-        "first_radius_hit": 1,
-        "final_position": [
-          0.0,
-          0.0
-        ],
-        "distance": 0.0,
-        "loss": 0.0
-      }
-    },
-    "entropy": 0.5004024235381879,
-    "cross_entropy": 0.8351977102525222,
-    "kl": 0.33479528671433434
-  },
   "softmax": {
     "values": [
       0.09003057317038046,

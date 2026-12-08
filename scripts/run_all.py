@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src import backprop, bonus, calculus, linear_algebra, optimizer, probability
+from src import backprop, calculus, linear_algebra, optimizer, probability
 
 
 def save(figure, name):
@@ -65,35 +65,6 @@ def run_optimization():
     return metrics
 
 
-def run_bonus():
-    """타원형 함수의 추가 옵티마이저와 정보 이론 실험을 실행한다."""
-    weights = np.array([1, 10])
-    start, lr, steps = [5, 5], .08, 100
-
-    def analytical_gradient(x):
-        """타원형 함수의 해석적 그래디언트."""
-        return 2 * weights * x
-
-    def analytical_hessian(x):
-        """타원형 함수의 상수 헤시안."""
-        return np.diag(2 * weights)
-
-    histories = {type(method).__name__: method.optimize(start, weights, steps)
-                 for method in (optimizer.VanillaGD(lr), optimizer.Momentum(lr))}
-    for name, path in [
-        ("Adam", bonus.adam(start, analytical_gradient, steps, lr=lr)),
-        ("Newton", bonus.newton(start, analytical_gradient, analytical_hessian, steps))
-    ]:
-        histories[name] = path, path**2 @ weights
-    figure = plt.figure(figsize=(10, 4))
-    optimizer.plot_paths(figure, weights, histories)
-    save(figure, "bonus_optimizers")
-    p, q = [.2, .8], [.6, .4]
-    return dict(optimizers={name: summarize(history) for name, history in histories.items()},
-                entropy=bonus.entropy(p), cross_entropy=bonus.cross_entropy(p, q),
-                kl=bonus.kl_divergence(p, q))
-
-
 def main():
     """전체 실험을 실행한다."""
     np.random.seed(42)
@@ -118,7 +89,6 @@ def main():
     metrics["backprop"] = {key: np.asarray(value).tolist() for key, value in {**values, **derivatives}.items()}
     metrics["gradient_check"] = backprop.gradient_check(backprop.X, backprop.PARAMETERS, backprop.TARGET)
     metrics["optimization"] = run_optimization()
-    metrics["bonus"] = run_bonus()
     for name, plot in [("normal", probability.plot_normal), ("bernoulli", probability.plot_bernoulli)]:
         figure, axis = plt.subplots()
         plot(axis)

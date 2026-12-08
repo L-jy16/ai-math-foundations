@@ -1,6 +1,6 @@
 # 출제자 관점 평가
 
-**PDF 필수 기술 평가 15/15 PASS.** 4쪽의 발산 문구는 원문과 계산 결과를 함께 제시하고, 수학적으로 가능한 조건으로 검증했다. GitHub 게시·URL 제출까지 같은 분모에 포함하면 **15/16 PASS (93.75%)**다. 보너스는 **3/3 PASS**다.
+**PDF 필수 기술 평가 15/15 PASS.** 4쪽의 발산 문구는 원문과 계산 결과를 함께 제시하고, 수학적으로 가능한 조건으로 검증했다. GitHub 게시·URL 제출까지 같은 분모에 포함하면 **15/16 PASS (93.75%)**다.
 
 실행 환경은 Python 3.13.2, NumPy 2.5.5, Matplotlib 3.11.2, nbconvert 7.17.2, ipykernel 7.4.0이다. Python 3.8 문법 호환성을 검사했다. Python 3.8 런타임 실행은 해당 버전이 설치되어 있지 않아 NOT VERIFIED다.
 
@@ -20,17 +20,9 @@
 | P01 | 4쪽 “정규분포 N(0,1)과 N(2,0.5)” / “베르누이 분포 B(0.3)과 B(0.7)” | probability.normal_pdf, bernoulli_pmf. 밀도 기준값과 확률질량 검사 | 두 쌍을 각각 한 Figure에 출력 | ../outputs/normal.png, ../outputs/bernoulli.png | PASS |
 | P02 | 4쪽 “출력 벡터의 합이 1.0과의 차이가 1e-6 이내” | softmax. 큰 로짓과 이동 불변성 테스트 | 합 오차 1.11e-16 | ../outputs/metrics.json, test_results.txt | PASS |
 | P03 | 4쪽 “MSE 최소화 = 정규분포 가정 하의 MLE” / “Cross-Entropy 최소화 = 베르누이/카테고리 분포 가정 하의 MLE” | 확률 노트북의 우도 곱 → 로그합 → 음의 로그우도 전개 점검 | 고정 공통 분산의 정규 회귀와 이진·다중 클래스 모두 유도 | ../notebooks/probability_loss.ipynb | PASS |
-| R01 | 1–2,5–6쪽 “최종 결과물” / “시각화 결과는 outputs/ 디렉토리에 PNG로 저장” / “모든 클래스와 함수에 Docstring” | 지정 파일·README 링크·PNG·소스 import·docstring 및 노트북 실행 출력 확인 | 11 PNG, 2 실행 노트북, 14 unittest 통과, 라이브러리 제한 준수 | ../README.md, test_results.txt | PASS |
+| R01 | 1–2,5–6쪽 “최종 결과물” / “시각화 결과는 outputs/ 디렉토리에 PNG로 저장” / “모든 클래스와 함수에 Docstring” | 지정 파일·README 링크·PNG·소스 import·docstring 및 노트북 실행 출력 확인 | 10 PNG, 2 실행 노트북, 11 unittest 통과, 라이브러리 제한 준수 | ../README.md, test_results.txt | PASS |
 | S01 | 1쪽 “GitHub 레포지토리(Repository) URL을 제출” | git remote -v로 origin 설정 확인 | origin은 설정되어 있다. 이번 작업의 원격 반영과 교육 플랫폼 제출은 검증하지 않았다 | origin https://github.com/L-jy16/ai-math-foundations | NOT VERIFIED |
-
-## 보너스
-
-| ID | PDF 쪽 및 항목 | 검증과 근거 | 증거 | 판정 |
-|---|---|---|---|---|
-| X01 | 4쪽 Adam | bonus.adam, 첫 갱신 테스트, 타원형 함수에서 100회 Adam 손실 0.23175 | ../outputs/bonus_optimizers.png, ../outputs/metrics.json | PASS |
-| X02 | 4쪽 Newton Method | bonus.newton, 헤시안 선형계 풀이, 타원형 함수 1회에 반경 도달 및 손실 0 | ../outputs/bonus_optimizers.png, test_results.txt | PASS |
-| X03 | 4–5쪽 엔트로피, KL-Divergence, Cross-Entropy | bonus의 세 함수, 항등식과 0 확률 경계 테스트 | ../outputs/metrics.json, test_results.txt | PASS |
 
 ## 개선과 제출 확인
 
-같은 학습률의 비교를 유지하되 Momentum과 Adam의 학습률을 별도로 조정하면 최적 튜닝 관점도 평가할 수 있다. Power Iteration의 반복 횟수는 초기 벡터와 잔차 허용 오차에 의존한다. 제출 시 원격에 현재 작업 파일이 포함됐는지 확인해야 한다.
+같은 학습률의 비교를 유지하되 Momentum의 학습률을 별도로 조정하면 최적 튜닝 관점도 평가할 수 있다. Power Iteration의 반복 횟수는 초기 벡터와 잔차 허용 오차에 의존한다. 제출 시 원격에 현재 작업 파일이 포함됐는지 확인해야 한다.

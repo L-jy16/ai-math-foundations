@@ -19,4 +19,4 @@
 | R01 | 1–2,5–6 | 제출 파일·재현성·코드 품질 | 전체 | 저장된 노트북, PNG, 테스트 및 README |
 | S01 | 1 | GitHub URL 제출 | 원격과 제출 채널 | 게시된 파일과 최종 제출 확인 |
 
-보너스는 X01 Adam, X02 Newton, X03 정보 이론으로 분리한다. ID별 실제 결과와 판정은 [평가 보고서](../reports/evaluation_report.md)에 있다.
+ID별 실제 결과와 판정은 [평가 보고서](../reports/evaluation_report.md)에 있다.
