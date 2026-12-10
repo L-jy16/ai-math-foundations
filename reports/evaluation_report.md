@@ -1,6 +1,8 @@
 # 출제자 관점 평가
 
-**PDF 필수 기술 평가 15/15 PASS.** 4쪽의 발산 문구는 원문과 계산 결과를 함께 제시하고, 수학적으로 가능한 조건으로 검증했다. GitHub 게시·URL 제출까지 같은 분모에 포함하면 **15/16 PASS (93.75%)**다.
+**필수 기술 평가 15/15 충족(100%).** 14개는 PDF의 명시 기준을 충족했고, O02 1개는 발산 조건을 수학적으로 해석해 검증한 결과를 근거로 통과에 포함했다.
+
+GitHub 게시 및 과제 플랫폼 URL 제출(S01)까지 포함하면 **15/16 충족(93.75%)**이다. S01은 미확인 상태이며 충족 항목 수에 포함하지 않았다.
 
 실행 환경은 Python 3.13.2, NumPy 2.5.5, Matplotlib 3.11.2, nbconvert 7.17.2, ipykernel 7.4.0이다. Python 3.8 문법 호환성을 검사했다. Python 3.8 런타임 실행은 해당 버전이 설치되어 있지 않아 NOT VERIFIED다.
 
@@ -15,7 +17,7 @@
 | B01 | 3쪽 “순전파 중간값: z1, a1, z2, y_pred 각각을 기록” | backprop.forward 및 노트북. 독립 손계산과 비교 | 모든 순전파 shape 일치, 예측 0.6473, 손실 0.4350 | ../notebooks/backprop_derivation.ipynb | PASS |
 | B02 | 3–4쪽 “역전파 필수 유도” / “손계산 결과와 소수점 4자리까지 일치” | backward, gradient_check. 필수 편미분 6개 및 편향 2개 검증 | 모든 shape 및 네 자리 결과 일치. 중심차분 최대 오차 2.23e-12 | ../notebooks/backprop_derivation.ipynb, test_results.txt | PASS |
 | O01 | 4쪽 “lr=0.1, 100회 반복 후 … 반경 0.1 이내” / “수렴 경로를 등고선 위에 점선으로 출력” | VanillaGD.optimize 및 plot_paths | 100회 거리 1.44e-9, 점선 경로와 손실 확인 | ../outputs/sphere.png, ../outputs/metrics.json | PASS |
-| O02 | 4쪽 “lr=0.5 이상에서 최적화 경로가 발산함을 그래프로 확인” | run_all.run_optimization에서 6개 학습률 경로를 닫힌식과 비교 | 0.5는 즉시 수렴, 0.9는 진동 수렴, 1.0은 지속 진동, 1.1은 발산. 명세의 의도인 학습률에 따른 실패 사례를 수학적으로 검증 | ../outputs/learning_rates.png, ../docs/specification_issues.md | PASS |
+| O02 | 4쪽 “lr=0.5 이상에서 최적화 경로가 발산함을 그래프로 확인” | run_all.run_optimization에서 6개 학습률 경로를 닫힌식과 비교 | 0.5는 즉시 수렴, 0.9는 진동 수렴, 1.0은 지속 진동, 1.1은 발산. 명세의 의도인 학습률에 따른 실패 사례를 수학적으로 검증 | ../outputs/learning_rates.png, ../docs/specification_issues.md | PASS — 명세 해석 적용 |
 | O03 | 4쪽 “Momentum(beta=0.9)” / “타원형 함수 … 수렴 경로를 비교” | Momentum.accumulate. 두 함수의 동일 조건 비교 | 원형 첫 진입 20/10회, 타원형 lr=0.08 첫 진입 23/34회. 최종 손실을 함께 비교 | ../outputs/sphere.png, ../outputs/ellipse.png, ../outputs/ellipse_pdf.png | PASS |
 | P01 | 4쪽 “정규분포 N(0,1)과 N(2,0.5)” / “베르누이 분포 B(0.3)과 B(0.7)” | probability.normal_pdf, bernoulli_pmf. 밀도 기준값과 확률질량 검사 | 두 쌍을 각각 한 Figure에 출력 | ../outputs/normal.png, ../outputs/bernoulli.png | PASS |
 | P02 | 4쪽 “출력 벡터의 합이 1.0과의 차이가 1e-6 이내” | softmax. 큰 로짓과 이동 불변성 테스트 | 합 오차 1.11e-16 | ../outputs/metrics.json, test_results.txt | PASS |
